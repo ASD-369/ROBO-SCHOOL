@@ -1,0 +1,265 @@
+.profilePage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #141024;
+}
+
+.container {
+    flex: 1;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.breadcrumbs {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #a0aec0;
+}
+
+.breadcrumbs a {
+    color: #8b7aa9;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumbs span {
+    margin: 0 8px;
+}
+
+.card {
+    background: #1e1a2e;
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid #2a2340;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #2a2340;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #8b7aa9, #5e4f7a);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    margin: 0 auto 15px;
+}
+
+.name {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.email {
+    font-size: 14px;
+    color: #a0aec0;
+    margin-bottom: 20px;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.statItem {
+    text-align: center;
+}
+
+.statValue {
+    font-size: 20px;
+    font-weight: bold;
+    color: #8b7aa9;
+    display: block;
+}
+
+.statLabel {
+    font-size: 12px;
+    color: #a0aec0;
+}
+
+.info {
+    margin-bottom: 25px;
+}
+
+.infoRow {
+    display: flex;
+    padding: 10px 0;
+    border-bottom: 1px solid #2a2340;
+}
+
+.label {
+    width: 80px;
+    font-size: 14px;
+    color: #a0aec0;
+}
+
+.value {
+    flex: 1;
+    font-size: 14px;
+    color: white;
+}
+
+.editBtn {
+    width: 100%;
+    background: none;
+    border: 1px solid #8b7aa9;
+    color: #8b7aa9;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.editBtn:hover {
+    background: #8b7aa9;
+    color: white;
+}
+
+.form {
+    margin-top: 20px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    color: #a0aec0;
+    margin-bottom: 5px;
+}
+
+.field input {
+    width: 100%;
+    padding: 10px;
+    background: #141024;
+    border: 1px solid #2a2340;
+    border-radius: 6px;
+    color: white;
+    font-size: 14px;
+}
+
+.field input:focus {
+    outline: none;
+    border-color: #8b7aa9;
+}
+
+.field input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.field small {
+    font-size: 12px;
+    color: #a0aec0;
+    margin-top: 5px;
+    display: block;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.saveBtn {
+    flex: 1;
+    background: #8b7aa9;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.saveBtn:hover {
+    background: #5e4f7a;
+}
+
+.saveBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cancelBtn {
+    flex: 1;
+    background: none;
+    border: 1px solid #2a2340;
+    color: #a0aec0;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cancelBtn:hover {
+    background: #2a2340;
+    color: white;
+}
+
+.achievements {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 1px solid #2a2340;
+}
+
+.detailTitle {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.achievementsList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.achievementItem {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    background: #141024;
+    border-radius: 10px;
+}
+
+.achievementIcon {
+    font-size: 24px;
+}
+
+.achievementInfo {
+    flex: 1;
+}
+
+.achievementTitle {
+    font-size: 14px;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.achievementDate {
+    font-size: 11px;
+    color: #a0aec0;
+}

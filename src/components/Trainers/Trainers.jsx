@@ -1,92 +1,34 @@
-import React from 'react'
+import React from 'react';
+import styles from './Trainers.module.css';
 
 const Trainers = () => {
-  const trainers = [
-    {
-      name: 'Ирина Лайм',
-      photo: '[Фото]',
-      description: 'преподаватель по робототехнике'
-    },
-    {
-      name: 'Марина Орлова',
-      photo: '[Фото]',
-      description: 'преподаватель по робототехнике'
-    },
-    {
-      name: 'Максим Петров',
-      photo: '[Фото]',
-      description: 'преподаватель по робототехнике'
-    },
-    {
-      name: 'Константин Назаров',
-      photo: '[Фото]',
-      description: 'преподаватель по робототехнике'
-    },
-    {
-      name: 'Лиза Весенняя',
-      photo: '[Фото]',
-      description: 'преподаватель по робототехнике'
-    }
-  ]
+    const trainers = [
+        { id: 1, name: 'Ирина Лайм', photo: '../public/trainers/src/assets/trainers/Irina.jpg', role: 'преподаватель по робототехнике', experience: 'Стаж 8 лет' },
+        { id: 2, name: 'Марина Орлова', photo: '../public/trainers/src/assets/trainers/Marina.jpg', role: 'преподаватель по робототехнике', experience: 'Стаж 6 лет' },
+        { id: 3, name: 'Максим Петров', photo: '../public/trainers/src/assets/trainers/Maksim.jpg', role: 'преподаватель по робототехнике', experience: 'Стаж 5 лет' },
+        { id: 4, name: 'Константин Назаров', photo: '../public/trainers/src/assets/trainers/Kostyu.jpg', role: 'преподаватель по робототехнике', experience: 'Стаж 7 лет' },
+        { id: 5, name: 'Лиза Весенняя', photo: '../public/trainers/src/assets/trainers/Marina.jpg', role: 'преподаватель по робототехнике', experience: 'Стаж 4 года' }
+    ];
 
-  return (
-    <section style={{
-      padding: '80px 0'
-    }}>
-      <div className="container">
-        <h2 style={{
-          fontSize: '36px',
-          fontWeight: 'bold',
-          textAlign: 'center',
-          marginBottom: '60px',
-          color: '#1e1e1e'
-        }}>
-          Профессиональные тренеры
-        </h2>
-        
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(5, 1fr)',
-          gap: '20px'
-        }}>
-          {trainers.map((trainer, index) => (
-            <div key={index} style={{
-              textAlign: 'center'
-            }}>
-              <div style={{
-                width: '150px',
-                height: '150px',
-                background: '#e9ecef',
-                borderRadius: '50%',
-                margin: '0 auto 15px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#999',
-                fontSize: '14px'
-              }}>
-                {trainer.photo}
-              </div>
-              <h3 style={{
-                fontSize: '18px',
-                fontWeight: 'bold',
-                marginBottom: '5px',
-                color: '#1e1e1e'
-              }}>
-                {trainer.name}
-              </h3>
-              <p style={{
-                fontSize: '14px',
-                color: '#666'
-              }}>
-                {trainer.description}
-              </p>
+    return (
+        <section className={styles.trainers}>
+            <div className={styles.container}>
+                <h2 className={styles.title}>Профессиональные тренеры</h2>
+                <div className={styles.grid}>
+                    {trainers.map(trainer => (
+                        <div key={trainer.id} className={styles.card}>
+                            <div className={styles.photoWrapper}>
+                                <img src={trainer.photo} alt={trainer.name} className={styles.photo} />
+                            </div>
+                            <h3 className={styles.trainerName}>{trainer.name}</h3>
+                            <p className={styles.trainerRole}>{trainer.role}</p>
+                            <p className={styles.trainerExperience}>{trainer.experience}</p>
+                        </div>
+                    ))}
+                </div>
             </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
+        </section>
+    );
+};
 
-export default Trainers
+export default Trainers;

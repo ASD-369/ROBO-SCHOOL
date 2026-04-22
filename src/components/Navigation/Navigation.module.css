@@ -1,0 +1,75 @@
+.navigation {
+    background: #141024;
+    border-bottom: 1px solid #2a2340;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+}
+
+.tab {
+    background: none;
+    border: none;
+    padding: 8px 20px;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.tab:hover {
+    background: #1e1a2e;
+    color: white;
+}
+
+.tab.active {
+    background: #2a2340;
+    color: white;
+}
+
+.icon {
+    font-size: 16px;
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.userName {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.logoutButton {
+    background: none;
+    border: 1px solid #ffffff;
+    padding: 6px 16px;
+    color: #fc8181;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.logoutButton:hover {
+    background: rgba(252, 129, 129, 0.1);
+    border-color: #fc8181;
+}

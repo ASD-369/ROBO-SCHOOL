@@ -1,56 +1,76 @@
-import React from 'react'
+import React, { useState } from "react";
+import "./photo.css";
 
-const Header = () => {
-  return (
-    <header style={{
-      borderBottom: '1px solid #eee',
-      padding: '20px 0'
-    }}>
-      <div className="container" style={{
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center'
-      }}>
-        <div style={{
-          fontSize: '24px',
-          fontWeight: 'bold',
-          color: '#1e1e1e'
-        }}>
-          ROBO SCHOOL
-        </div>
-        
-        <nav>
-          <a href="#" style={{
-            color: '#666',
-            textDecoration: 'none',
-            marginLeft: '30px',
-            fontSize: '16px'
-          }}>О школе</a>
-          <a href="#" style={{
-            color: '#666',
-            textDecoration: 'none',
-            marginLeft: '30px',
-            fontSize: '16px'
-          }}>Тренеры</a>
-          <a href="#" style={{
-            color: '#666',
-            textDecoration: 'none',
-            marginLeft: '30px',
-            fontSize: '16px'
-          }}>Стоимость</a>
-        </nav>
-        
-        <a href="tel:+78000000000" style={{
-          color: '#1e1e1e',
-          textDecoration: 'none',
-          fontSize: '18px',
-          fontWeight: '500'
-        }}>
-          +7 800 000 00 00
-        </a>
-      </div>
-    </header>
-  )
-}
+const Hero = () => {
+	const [show, setShow] = useState(false);
 
-export default Header
+	const handleClick = () => {
+		console.log("Ты записался на курс");
+		setShow(true);
+	};
+
+	return (
+		<section className="hero-section">
+			<div className="hero-grid">
+				<div className="hero-content">
+					<h1 className="hero-title">
+						ROBO SCHOOL
+					</h1>
+					<p className="hero-description">
+						Курсы повышения квалификации по робототехнике
+						<br />
+						для подготовки новичков школы
+					</p>
+					<button onClick={handleClick} className="btn-course">
+						Записаться на курс!
+					</button>
+				</div>
+
+				<div className="hero-image">
+					<div className="div-photo-header">
+						<img
+							className="image-header-hero"
+							src="../src/assets/Group_211.png"
+							alt="Логотип Robo School"
+						/>
+					</div>
+				</div>
+			</div>
+
+			{show && (
+				<div className="modal-overlay" onClick={() => setShow(false)}>
+					<div
+						className="modal-content"
+						onClick={(e) => e.stopPropagation()}
+					>
+						<button
+							className="modal-close"
+							onClick={() => setShow(false)}
+						>
+							×
+						</button>
+
+						<h3>Запись на курс</h3>
+						<p>Номер телефона</p>
+						<form
+							onSubmit={(e) => {
+								e.preventDefault();
+								alert("Форма отправлена!");
+								setShow(false);
+							}}
+						>
+							<input
+								type="text"
+								placeholder="+7 (___) ___-__-__"
+								required
+							/>
+							<button type="submit">Отправить</button>
+						</form>
+					</div>
+				</div>
+			)}
+		</section>
+	);
+};
+
+export default Hero;

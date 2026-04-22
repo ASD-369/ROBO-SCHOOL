@@ -1,0 +1,115 @@
+.container {
+    width: 100%;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #a0aec0;
+}
+
+.serverError {
+    background-color: rgba(245, 101, 101, 0.1);
+    color: #fc8181;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid rgba(245, 101, 101, 0.3);
+}
+
+.codeContainer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.codeInput {
+    width: 55px;
+    height: 65px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    background: #1e1a2e;
+    border: 2px solid #2a2340;
+    border-radius: 12px;
+    color: white;
+    transition: all 0.2s ease;
+    font-family: 'Courier New', monospace;
+}
+
+.codeInput:focus {
+    outline: none;
+    border-color: #8b7aa9;
+    box-shadow: 0 0 0 3px rgba(139, 122, 169, 0.3);
+    transform: scale(1.02);
+}
+
+.codeInput.active {
+    border-color: #8b7aa9;
+    background: #2a2340;
+}
+
+.codeInput.error {
+    border-color: #fc8181;
+}
+
+.codeInput:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #8b7aa9;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #2a2340;
+    border-top-color: #8b7aa9;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hint {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #2a2340;
+}
+
+.hint p {
+    font-size: 12px;
+    color: #a0aec0;
+}
+
+.hint strong {
+    color: #8b7aa9;
+    font-size: 14px;
+    background: #1e1a2e;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: monospace;
+}

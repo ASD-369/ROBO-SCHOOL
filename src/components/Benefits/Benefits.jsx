@@ -1,70 +1,60 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react';
+import { getBenefitsApi } from '../../api/auth';
+import styles from './Benefits.module.css';
 
 const Benefits = () => {
-  const benefits = [
-    {
-      title: 'Удостоверение',
-      description: 'Данные права принадлежать работодателю для целей 12 и более образовательных учреждений.'
-    },
-    {
-      title: 'Знания',
-      description: 'По самым разным учебным предметам, методических материалов и программного обеспечения.'
-    },
-    {
-      title: 'Практику',
-      description: 'Восстановить уровень знаний по программам РЕО LAB (в офисной части онлайн форума).'
-    }
-  ]
+    const [benefits, setBenefits] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-  return (
-    <section style={{
-      padding: '80px 0',
-      background: '#f8f9fa'
-    }}>
-      <div className="container">
-        <h2 style={{
-          fontSize: '36px',
-          fontWeight: 'bold',
-          textAlign: 'center',
-          marginBottom: '60px',
-          color: '#1e1e1e'
-        }}>
-          Что вы получите после курса
-        </h2>
+    useEffect(() => {
+        const loadBenefits = async () => {
+            try {
+                const response = await getBenefitsApi();
+                if (response.success) {
+                    setBenefits(response.data);
+                }
+            } catch (error) {
+                console.error('Ошибка загрузки преимуществ:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
         
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: '40px'
-        }}>
-          {benefits.map((benefit, index) => (
-            <div key={index} style={{
-              background: 'white',
-              padding: '30px',
-              borderRadius: '10px',
-              boxShadow: '0 5px 15px rgba(0,0,0,0.05)'
-            }}>
-              <h3 style={{
-                fontSize: '20px',
-                fontWeight: 'bold',
-                marginBottom: '15px',
-                color: '#1e1e1e'
-              }}>
-                {benefit.title}
-              </h3>
-              <p style={{
-                fontSize: '14px',
-                color: '#666',
-                lineHeight: '1.6'
-              }}>
-                {benefit.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
+        loadBenefits();
+    }, []);
 
-export default Benefits
+    if (loading) {
+        return (
+            <section className={styles.benefits}>
+                <div className={styles.container}>
+                    <div className={styles.loading}>Загрузка...</div>
+                </div>
+            </section>
+        );
+    }
+
+    return (
+        <section className={styles.benefits}>
+            <div className={styles.container}>
+                <h2 className={styles.title}>
+                    Что вы получите после курса
+                </h2>
+                
+                <div className={styles.grid}>
+                    {benefits.map((benefit, index) => (
+                        <div key={index} className={styles.benefitCard}>
+                            <h3 className={styles.benefitTitle}>
+                                {benefit.title}
+                            </h3>
+                            <p className={styles.benefitDescription}>
+                                {benefit.description}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default Benefits;

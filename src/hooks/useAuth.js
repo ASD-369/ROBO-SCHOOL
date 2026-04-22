@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { loginApi, registerApi } from '../api/auth';
+import { loginApi, registerApi, updateProfileApi, getUserStatsApi } from '../api/auth';
 
 export const useAuth = () => {
     const [user, setUser] = useState(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
+    const [stats, setStats] = useState(null);
 
     const login = async (formData) => {
         setIsLoading(true);
@@ -15,6 +16,12 @@ export const useAuth = () => {
             const response = await loginApi(formData);
             setUser(response);
             setIsAuthenticated(true);
+            
+            const statsResponse = await getUserStatsApi(response.userId);
+            if (statsResponse.success) {
+                setStats(statsResponse.data);
+            }
+            
             return { success: true };
         } catch (err) {
             setError(err.message || 'Ошибка при входе');
@@ -32,9 +39,33 @@ export const useAuth = () => {
             const response = await registerApi(formData);
             setUser(response);
             setIsAuthenticated(true);
+            
+            const statsResponse = await getUserStatsApi(response.userId);
+            if (statsResponse.success) {
+                setStats(statsResponse.data);
+            }
+            
             return { success: true };
         } catch (err) {
             setError(err.message || 'Ошибка при регистрации');
+            return { success: false, error: err.message };
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const updateProfile = async (profileData) => {
+        setIsLoading(true);
+        setError('');
+        
+        try {
+            const response = await updateProfileApi(profileData);
+            if (response.success) {
+                setUser(prev => ({ ...prev, ...profileData }));
+                return { success: true };
+            }
+        } catch (err) {
+            setError(err.message || 'Ошибка при обновлении профиля');
             return { success: false, error: err.message };
         } finally {
             setIsLoading(false);
@@ -45,6 +76,7 @@ export const useAuth = () => {
         setUser(null);
         setIsAuthenticated(false);
         setError('');
+        setStats(null);
     };
 
     return {
@@ -52,8 +84,10 @@ export const useAuth = () => {
         isAuthenticated,
         isLoading,
         error,
+        stats,
         login,
         register,
+        updateProfile,
         logout
     };
 };

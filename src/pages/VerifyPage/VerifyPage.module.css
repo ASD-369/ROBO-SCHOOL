@@ -1,0 +1,53 @@
+.verifyPage {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: #141024;
+    border-radius: 20px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    position: relative;
+}
+
+.backButton {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: none;
+    border: none;
+    color: #8b7aa9;
+    font-size: 14px;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.backButton:hover {
+    color: white;
+    background: rgba(139, 122, 169, 0.1);
+}
+
+.emailInfo {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #2a2340;
+    font-size: 13px;
+    color: #a0aec0;
+}
+
+.emailInfo strong {
+    color: white;
+    background: #1e1a2e;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: normal;
+}

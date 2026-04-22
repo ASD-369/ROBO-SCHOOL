@@ -84,7 +84,7 @@ const Login = ({ onSubmit, isLoading, error: serverError }) => {
             </form>
             
             <div className={styles.hint}>
-                Подсказка: используйте любой email и пароль 123456
+                Подсказка: любой email и пароль 111111
             </div>
         </div>
     );
